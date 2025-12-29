@@ -83,12 +83,8 @@ class SettingsView(ft.Container):
         return CrudView(
             self.db_manager,
             PartConfig,
-            [("Air gauge ID", "air_gauge_id"), ("CH", "channel_no"), 
-             ("Item Name", "part_id"), # In Table, part_id is shown? Need relation mapping for Table disp? 
-             # CrudView doesn't support complex table relation display yet (displaying Name instead of ID).
-             # It shows str(getattr(rec, attr)). If attr=part_id, it shows ID.
-             # We can improve CrudView later to lookup relations for Table Display.
-             # For now, it will show ID.
+            [("Air Gauge ID", "air_gauge_id"), ("CH", "channel_no"), 
+             ("Item", "item_display"), ("Customer", "customer_display"),
              ("Drawing Value", "drawing_ref_val"), ("LTL", "ltl"), ("UTL", "utl")],
             explicit_fields=["air_gauge_id", "channel_no", "part_id", 
                              "drawing_ref_val", "ltl", "utl"],
@@ -96,7 +92,11 @@ class SettingsView(ft.Container):
                 "part_id": (Part, "full_name"),
                 "air_gauge_id": (MachineSetup, "air_gauge_id", "air_gauge_id")
             },
-            labels={"part_id": "Item Name"}
+            labels={
+                "part_id": "Item (Part ID - Name)",
+                "air_gauge_id": "Air Gauge ID",
+                "drawing_ref_val": "Drawing Value"
+            }
         )
 
     def _cust_master_tab(self):

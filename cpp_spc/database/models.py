@@ -80,6 +80,10 @@ class PartConfig(Base): # Component Setup
     def item_display(self):
         return self.part.full_name if self.part else str(self.part_id)
 
+    @property
+    def customer_display(self):
+        return self.part.customer.name if (self.part and self.part.customer) else "-"
+
 class Employee(Base):
     __tablename__ = 'employees'
     id = Column(Integer, primary_key=True)
