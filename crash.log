@@ -1,0 +1,27 @@
+Failed to import LineChart from flet_core: cannot import name 'LineChartDataPoint' from 'flet_core.charts.line_chart' (C:\Users\kumar\AppData\Local\Programs\Python\Python312\Lib\site-packages\flet_core\charts\line_chart.py)
+Unhandled error in main() handler
+Traceback (most recent call last):
+  File "C:\Users\kumar\AppData\Local\Programs\Python\Python312\Lib\site-packages\flet\app.py", line 271, in on_session_created
+    main(session.page)
+  File "D:\Google Antigravity\CPP\main_flet.py", line 21, in main
+    app = AppLayout(page, db_manager, serial_manager)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Google Antigravity\CPP\cpp_spc\ui_flet\app_layout.py", line 20, in __init__
+    self.settings = SettingsView(self.db_manager, self.serial_manager)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Google Antigravity\CPP\cpp_spc\ui_flet\settings_view.py", line 15, in __init__
+    ft.Tab(text="Machine Setup", content=self._machine_setup_tab()),
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Google Antigravity\CPP\cpp_spc\ui_flet\settings_view.py", line 27, in _machine_setup_tab
+    crud = CrudView(
+           ^^^^^^^^^
+  File "D:\Google Antigravity\CPP\cpp_spc\ui_flet\crud_view.py", line 19, in __init__
+    self.load_data()
+  File "D:\Google Antigravity\CPP\cpp_spc\ui_flet\crud_view.py", line 51, in load_data
+    self._render_table(self.all_records)
+  File "D:\Google Antigravity\CPP\cpp_spc\ui_flet\crud_view.py", line 79, in _render_table
+    if self.table.page:
+       ^^^^^^^^^^^^^^^
+  File "C:\Users\kumar\AppData\Local\Programs\Python\Python312\Lib\site-packages\flet\controls\base_control.py", line 201, in page
+    raise RuntimeError(
+RuntimeError: DataTable(86) Control must be added to the page first

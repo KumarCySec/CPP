@@ -1,0 +1,82 @@
+def parse_packet(packet):
+    try:
+        # basic validation
+        if not (packet.startswith("*") and packet.endswith("#") and len(packet) >= 54):
+            return None
+        data = packet
+
+        hours = data[1:3]
+        minutes = data[3:5]
+        seconds = data[5:7]
+
+        # --- date ---
+        datestr = data[8:14]
+        formatted_date = f"{datestr[0:2]}/{datestr[2:4]}/{datestr[4:6]}"
+
+        # --- numeric fields ---
+        # FIXED — Always treat AirGauge ID as last 3 digits (e.g. "002" → 2)
+        ag_raw = data[14:17]          # e.g. "002", "015", "200", "300"
+        try:
+            airgauge_id = int(ag_raw) % 1000
+        except:
+            airgauge_id = 0
+
+        channel_no = int(data[17:19])
+        offset_value = int(data[19:21])
+
+        # --- drawing value ---
+        draw = data[22:29]
+        if not draw.isdigit():
+            cleaned = "".join(ch for ch in draw if ch.isdigit())
+            cleaned = cleaned.ljust(7, "0")
+            draw = cleaned
+        drawing_val = f"{draw[:3]}.{draw[3:]}"
+
+        # --- Reading ---
+        calc_raw = data[31:38]
+        if not calc_raw.isdigit():
+            cleaned = "".join(ch for ch in calc_raw if ch.isdigit())
+            cleaned = cleaned.ljust(7, "0")
+            calc_raw = cleaned
+        Reading = f"{calc_raw[:3]}.{calc_raw[3:]}"
+
+        # --- status conversion ---
+        status_raw = data[38].upper()
+
+        if status_raw == "A":
+            status = "ACCEPTED"
+        elif status_raw == "B":
+            status = "REJECTED"
+        elif status_raw == "C":
+            status = "REWORK"
+        else:
+            status = "UNKNOWN"
+
+        # --- IDs ---
+        compID = data[39:49].strip()
+        userID = data[49:52]
+        cncID = data[52:54]
+
+        # =================================================================
+        #  NEW LOGIC → Attach item_name/item_code from config JSON
+        # =================================================================
+        item_name = ""
+        item_code = ""
+
+        ag_str = str(airgauge_id)
+        ch_key = f"CH{channel_no}"
+
+        if ag_str in COMP_MAP:
+            if ch_key in COMP_MAP[ag_str]:
+                item_name = COMP_MAP[ag_str][ch_key].get("item_name", "")
+                item_code = COMP_MAP[ag_str][ch_key].get("item_code", "")
+
+        # =================================================================
+        #  Return updated tuple WITH item_name + item_code
+        # =================================================================
+        return (hours, minutes, seconds, formatted_date,Reading,offset_value,status, airgauge_id, channel_no,
+                drawing_val, userID,compID,item_name,item_code, cncID)
+
+    except (ValueError, IndexError):
+        return None
+
